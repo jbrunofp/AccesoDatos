@@ -3,6 +3,10 @@ package model.service;
 import java.sql.SQLException;
 import java.util.List;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.Persistence;
 import model.dao.PizzaDAO;
 import model.dto.PizzaResumenDTO;
 import model.entity.Pizza;
@@ -16,11 +20,21 @@ public class PizzaServiceImpl implements PizzaService {
 
     @Override
     public List<Pizza> listarPizzas() throws SQLException {
+        try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("jpa");
+             EntityManager em = emf.createEntityManager()) {
+            EntityTransaction et = em.getTransaction();
+
+        }
         return pizzaDAO.listarTodos();
     }
 
     @Override
     public Pizza buscarPorId(int id) throws SQLException {
+        try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("jpa");
+             EntityManager em = emf.createEntityManager()) {
+            EntityTransaction et = em.getTransaction();
+
+        }
         return pizzaDAO.obtenerPorId(id);
     }
 
@@ -29,28 +43,53 @@ public class PizzaServiceImpl implements PizzaService {
         if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("Debes indicar un nombre para buscar.");
         }
+        try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("jpa");
+             EntityManager em = emf.createEntityManager()) {
+            EntityTransaction et = em.getTransaction();
+
+        }
         return pizzaDAO.buscarPorNombre(nombre.trim());
     }
 
     @Override
     public List<PizzaResumenDTO> listarResumen() throws SQLException {
+        try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("jpa");
+             EntityManager em = emf.createEntityManager()) {
+            EntityTransaction et = em.getTransaction();
+
+        }
         return pizzaDAO.listarResumen();
     }
 
     @Override
     public void insertarPizza(Pizza pizza) throws SQLException {
+        try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("jpa");
+             EntityManager em = emf.createEntityManager()) {
+            EntityTransaction et = em.getTransaction();
+
+        }
         validar(pizza);
         pizzaDAO.guardar(pizza);
     }
 
     @Override
     public boolean actualizarPizza(Pizza pizza) throws SQLException {
+        try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("jpa");
+             EntityManager em = emf.createEntityManager()) {
+            EntityTransaction et = em.getTransaction();
+
+        }
         validar(pizza);
         return pizzaDAO.actualizar(pizza);
     }
 
     @Override
     public boolean eliminarPizza(int id) throws SQLException {
+        try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("jpa");
+             EntityManager em = emf.createEntityManager()) {
+            EntityTransaction et = em.getTransaction();
+
+        }
         return pizzaDAO.eliminar(id);
     }
 

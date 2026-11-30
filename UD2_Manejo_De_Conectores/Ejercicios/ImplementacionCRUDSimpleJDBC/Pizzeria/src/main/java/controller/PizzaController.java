@@ -3,6 +3,7 @@ package controller;
 import java.sql.SQLException;
 import java.util.List;
 
+
 import model.dto.PizzaResumenDTO;
 import model.entity.Pizza;
 import model.service.PizzaService;
@@ -24,13 +25,15 @@ public class PizzaController {
             vista.mostrarMenu();
             opcion = leerOpcion();
             try {
+
+
                 switch (opcion) {
                     case 1: listarPizzas(); break;
                     case 2: insertarPizza(); break;
                     case 3: actualizarPizza(); break;
                     case 4: eliminarPizza(); break;
                     case 5: buscarPizzas(); break;
-                    case 6: mostrarResumen(); break;
+                    //case 6: mostrarResumen(); break;
                     case 7: vista.mostrarMensaje("Hasta pronto."); break;
                     default: vista.mostrarError("Opción no válida. Elige un número del 1 al 7.");
                 }

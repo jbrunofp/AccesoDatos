@@ -9,7 +9,7 @@ import model.entity.Pizza;
 
 public class PizzaView {
     private final Scanner sc = new Scanner(System.in);
-
+    
     public void mostrarMenu() {
         System.out.println();
         System.out.println("===== PIZZERÍA =====");
