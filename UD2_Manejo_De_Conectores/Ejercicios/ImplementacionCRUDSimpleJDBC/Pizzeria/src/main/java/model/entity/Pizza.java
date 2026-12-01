@@ -1,20 +1,10 @@
 package model.entity;
-import jakarta.persistence.*;
-import java.time.LocalDate;
 
-@Entity
-@Table (name="pizza")
 public class Pizza {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    @Column(nullable = false)
     private String nombre;
-    @Column(nullable = false)
     private String descripcion;
-    @Column(nullable = false)
     private double precio;
-    @Column(nullable = false)
     private boolean disponible;
 
     public Pizza(int id, String nombre, String descripcion, double precio, boolean disponible) {
