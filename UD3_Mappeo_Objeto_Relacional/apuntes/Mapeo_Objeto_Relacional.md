@@ -120,4 +120,4 @@ Ubicación del persistence: **.\src\main\resources\META-INF\persistence.xml**
 **Etiquetas principales** :
 * **`<persistence>`**: elemento raíz.Espacio de nombres y versión del Jakarta Persistence. Puede teenr varias Unidades de Persistencia.
 
-* **`<persistence-unit>`**: deº
+* **`<persistence-unit>`**: define
