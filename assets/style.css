@@ -1,0 +1,20 @@
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.7;
+  color: #222;
+  background: #fafafa;
+  margin: 0;
+}
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+.nav { font-size: 0.9rem; margin-bottom: 2rem; }
+pre, code { font-family: ui-monospace, Consolas, monospace; }
+pre { background: #1e1e1e; color: #eee; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+code { background: #eee; padding: 0.1em 0.3em; border-radius: 3px; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; display: block; overflow-x: auto; }
+th, td { border: 1px solid #ccc; padding: 0.4rem 0.8rem; }
+img { max-width: 100%; }
