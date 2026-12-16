@@ -28,21 +28,23 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{{ '/' | relative_url }}">📚<span class="brand-text"> {{ site.title }}</span></a>
+    <a class="brand" href="{{ '/' | relative_url }}">📚<span class="brand-text">&nbsp;{{ site.title }}</span></a>
 
-    <div class="search" id="search">
-      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="search-input" type="text" placeholder="Buscar en los apuntes…" autocomplete="off" spellcheck="false" aria-label="Buscar en los apuntes">
-      <kbd class="search-kbd">/</kbd>
-      <div id="search-results" class="search-results" hidden></div>
+    <div class="topbar-main">
+      <div class="search" id="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="search-input" type="text" placeholder="Buscar en los apuntes…" autocomplete="off" spellcheck="false" aria-label="Buscar en los apuntes">
+        <kbd class="search-kbd">/</kbd>
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+
+      <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema">
+        <span class="knob">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+      </button>
     </div>
-
-    <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema">
-      <span class="knob">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </span>
-    </button>
   </header>
 
   <div class="layout">
@@ -70,6 +72,7 @@
       <aside class="toc" id="toc">
         <p class="toc-title">En esta página</p>
         <ul id="toc-list"></ul>
+        <a class="toc-top" href="#" id="toc-top">↑ Volver arriba</a>
       </aside>
     </div>
   </div>
@@ -140,6 +143,11 @@
           links[h.id] = a;
         });
 
+        document.getElementById("toc-top").addEventListener("click", function (e) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
         var activeId = null;
         function setActive(id) {
           if (id === activeId) return;
@@ -147,10 +155,10 @@
           activeId = id;
           if (links[id]) {
             links[id].classList.add("active");
-            var box = toc.getBoundingClientRect();
-            var el = links[id].getBoundingClientRect();
-            if (el.top < box.top || el.bottom > box.bottom) {
-              links[id].scrollIntoView({ block: "nearest" });
+            var tb = toc.getBoundingClientRect();
+            var lb = links[id].getBoundingClientRect();
+            if (lb.top < tb.top + 40 || lb.bottom > tb.bottom - 40) {
+              toc.scrollTop += lb.top - tb.top - tb.height / 2;
             }
           }
         }
