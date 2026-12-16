@@ -3,13 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title | default: site.title }}</title>
+  <title>{{ page.title | default: page.name | remove: ".md" }} · {{ site.title }}</title>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>
-  <main>
-    <p class="nav"><a href="{{ '/' | relative_url }}">← Índice</a></p>
-    {{ content }}
-  </main>
+  <header class="topbar">
+    <a href="{{ '/' | relative_url }}">📚 {{ site.title }}</a>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar">
+      {% assign paginas = site.pages | where_exp: "p", "p.path contains '.md'" | where_exp: "p", "p.path != 'index.md'" | sort: "path" %}
+      {% assign grupos = paginas | group_by: "dir" %}
+      {% for g in grupos %}
+        {% assign label = g.name | remove_first: "/" | split: "/" | join: " › " %}
+        <details {% if g.name == page.dir %}open{% endif %}>
+          <summary>{% if label == "" %}General{% else %}{{ label }}{% endif %}</summary>
+          <ul>
+            {% for p in g.items %}
+              <li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} class="active"{% endif %}>{{ p.name | remove: ".md" | replace: "-", " " | replace: "_", " " }}</a></li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endfor %}
+    </nav>
+
+    <main>
+      {{ content }}
+    </main>
+  </div>
 </body>
 </html>
