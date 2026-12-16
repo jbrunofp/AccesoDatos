@@ -1,0 +1,15 @@
+---
+layout: null
+permalink: /search.json
+---
+[
+{%- assign paginas = site.pages | where_exp: "p", "p.path contains '.md'" | where_exp: "p", "p.path != 'index.md'" -%},
+{%- for p in paginas -%}
+  {
+    "title": {{ p.name | remove: ".md" | replace: "_", " " | replace: "-", " " | jsonify }},
+    "url": {{ p.url | relative_url | jsonify }},
+    "folder": {{ p.dir | jsonify }},
+    "content": {{ p.content | default: "" | strip_html | strip_newlines | replace: "\t", " " | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]
