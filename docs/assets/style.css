@@ -440,3 +440,40 @@ pre code { background: none; border: 0; padding: 0; }
 @media (max-width: 600px) {
   .brand-text, .search-kbd { display: none; }
 }
+
+/* ===== Barra superior: sin línea vertical e interruptor sobre el índice ===== */
+.topbar .brand { border-right: 0; }
+
+.topbar-main {
+  padding: 0;
+  gap: 0;
+  align-items: center;
+}
+
+/* Misma anchura y margen que el texto del apunte */
+.topbar-search {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: var(--main-w);
+  padding: 0 2rem;
+}
+.topbar-search .search { max-width: 420px; }
+
+/* Misma anchura que la columna del índice derecho */
+.topbar-tools {
+  flex: 0 0 var(--toc-w);
+  display: flex;
+  align-items: center;
+  padding: 0 1.1rem;
+}
+.theme-toggle { margin-left: 0; }
+
+@media (max-width: 1100px) {
+  .topbar-search { flex: 1 1 auto; max-width: none; }
+  .topbar-tools { flex: 0 0 auto; padding: 0 1.5rem 0 0; }
+}
+
+@media (max-width: 800px) {
+  .topbar-search { padding: 0 0.8rem; }
+  .topbar-tools { padding: 0 1rem 0 0; }
+}
